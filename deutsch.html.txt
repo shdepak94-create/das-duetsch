@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Das Deutsch-Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; /* slate-100 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8; /* slate-400 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b; /* slate-500 */
+        }
+        /* Style for the active nav link */
+        .nav-link.active {
+            color: #2563eb; /* blue-600 */
+            border-bottom-color: #2563eb;
+            font-weight: 600;
+        }
+        /* Custom styles for quiz options */
+        .quiz-option.correct {
+            background-color: #ecfdf5; /* green-50 */
+            border-color: #10b981; /* green-500 */
+        }
+        .quiz-option.wrong {
+            background-color: #fef2f2; /* red-50 */
+            border-color: #ef4444; /* red-500 */
+        }
+        .quiz-option:disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+        .quiz-option.correct:has(input:checked) {
+             box-shadow: 0 0 10px #10b981;
+        }
+         .quiz-option.wrong:has(input:checked) {
+             box-shadow: 0 0 10px #ef4444;
+        }
+    </style>
+</head>
+<body class="bg-blue-50 text-slate-800 antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="bg-gradient-to-r from-white to-blue-50 shadow-sm sticky top-0 z-50 border-b border-slate-200">
+        <nav class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo/Brand -->
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-blue-600">Das Deutsch-Portal</span>
+                </div>
+                <!-- Desktop Navigation -->
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                    <a href="#home" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-slate-500 hover:border-gray-300 hover:text-slate-700 active" data-target="#home">Home</a>
+                    <a href="#guide" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-slate-500 hover:border-gray-300 hover:text-slate-700" data-target="#guide">Language Guide</a>
+                    <a href="#phrases" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-slate-500 hover:border-gray-300 hover:text-slate-700" data-target="#phrases">Common Phrases</a>
+                    <a href="#quiz" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-slate-500 hover:border-gray-300 hover:text-slate-700" data-target="#quiz">Quiz</a>
+                    <a href="#paper" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-slate-500 hover:border-gray-300 hover:text-slate-700" data-target="#paper">Sample Paper</a>
+                    <a href="#resources" class="nav-link inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-slate-500 hover:border-gray-300 hover:text-slate-700" data-target="#resources">Resources</a>
+                </div>
+                <!-- Mobile Menu Button -->
+                <div class="sm:hidden flex items-center">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Icon when menu is closed (hamburger) -->
+                        <svg id="icon-open" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <!-- Icon when menu is open (close) -->
+                        <svg id="icon-close" class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div class="sm:hidden hidden" id="mobile-menu">
+                <div class="pt-2 pb-3 space-y-1">
+                    <a href="#home" class="nav-link-mobile block pl-3 pr-4 py-2 border-l-4 border-blue-500 bg-blue-50 text-blue-700" data-target="#home">Home</a>
+                    <a href="#guide" class="nav-link-mobile block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700" data-target="#guide">Language Guide</a>
+                    <a href="#phrases" class="nav-link-mobile block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700" data-target="#phrases">Common Phrases</a>
+                    <a href="#quiz" class="nav-link-mobile block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700" data-target="#quiz">Quiz</a>
+                    <a href="#paper" class="nav-link-mobile block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700" data-target="#paper">Sample Paper</a>
+                    <a href="#resources" class="nav-link-mobile block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-500 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-700" data-target="#resources">Resources</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="container mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Home Section -->
+        <section id="home">
+            <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-blue-500">
+                <div class="p-6 sm:p-10">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-4">Willkommen beim Deutsch-Portal!</h1>
+                    <p class="text-lg text-slate-600 mb-6">
+                        Your all-in-one resource for learning German. Whether you're just starting with A1 or advancing through the CEFR levels,
+                        we have the guides, tools, and practice you need to succeed.
+                    </p>
+                    <p class="text-slate-600 mb-6">
+                        Use the navigation above to explore the Language Guide (A1-C1), practice with our interactive Quiz,
+                        learn everyday Phrases, or find links to other helpful Resources.
+                    </p>
+                    <a href="#guide" class="nav-link inline-block bg-blue-600 text-white font-medium py-3 px-6 rounded-lg shadow-lg hover:bg-blue-700 transition-all transform hover:-translate-y-0.5" data-target="#guide">
+                        Start with the Language Guide
+                    </a>
+                </div>
+                <!-- Simple illustration -->
+                <div class="bg-slate-100 p-6 sm:p-10 border-t border-slate-200">
+                    <div class="flex flex-col sm:flex-row justify-around items-center text-center">
+                        <div class="m-4 p-4 rounded-lg bg-blue-100">
+                            <span class="text-5xl">📚</span>
+                            <p class="mt-2 font-semibold text-blue-800">Study Guides</p>
+                        </div>
+                        <div class="m-4 p-4 rounded-lg bg-green-100">
+                            <span class="text-5xl">🗣️</span>
+                            <p class="mt-2 font-semibold text-green-800">Common Phrases</p>
+                        </div>
+                        <div class="m-4 p-4 rounded-lg bg-yellow-100">
+                            <span class="text-5xl">❓</span>
+                            <p class="mt-2 font-semibold text-yellow-800">Interactive Quiz</p>
+                        </div>
+                        <div class="m-4 p-4 rounded-lg bg-sky-100">
+                            <span class="text-5xl">🔗</span>
+                            <p class="mt-2 font-semibold text-sky-800">Helpful Resources</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Language Guide Section -->
+        <section id="guide" class="hidden">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">Language Level Guide</h1>
+            
+            <!-- Tabs for A1-C1 -->
+            <div class="mb-6">
+                <div class="border-b border-gray-200">
+                    <nav class="-mb-px flex space-x-8 overflow-x-auto" aria-label="Tabs">
+                        <button class="guide-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-blue-600 border-blue-600" data-target="#guide-a1" data-color="blue">
+                            A1: Beginner (Anfänger)
+                        </button>
+                        <button class="guide-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 border-transparent hover:text-green-700 hover:border-green-400" data-target="#guide-a2" data-color="green">
+                            A2: Elementary (Grundlagen)
+                        </button>
+                        <button class="guide-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 border-transparent hover:text-amber-700 hover:border-amber-400" data-target="#guide-b1" data-color="amber">
+                            B1: Intermediate (Mittelstufe)
+                        </button>
+                        <button class="guide-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 border-transparent hover:text-red-700 hover:border-red-400" data-target="#guide-b2" data-color="red">
+                            B2: Upper Intermediate
+                        </button>
+                        <button class="guide-tab whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm text-gray-500 border-transparent hover:text-purple-700 hover:border-purple-400" data-target="#guide-c1" data-color="purple">
+                            C1: Advanced (Fortgeschritten)
+                        </button>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- A1 Content -->
+            <div id="guide-a1" class="guide-content space-y-6">
+                <!-- A1 Grammar -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-blue-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">A1 Grammar (Grammatik)</h2>
+                        <ul class="list-disc list-outside pl-5 space-y-3 text-slate-600">
+                            <li><strong>The Alphabet & Pronunciation:</strong> Learning the sounds (e.g., *ch*, *ei*, *ie*, *eu*, *ü*, *ö*, *ä*, *ß*).</li>
+                            <li>
+                                <strong>Cases:</strong>
+                                <ul class="list-disc pl-6 mt-2 space-y-1">
+                                    <li><strong>Nominative:</strong> The subject. (e.g., <strong class="text-blue-600">Der Mann</strong> schläft. - **The man** sleeps.)</li>
+                                    <li><strong>Accusative:</strong> The direct object. (e.g., Ich sehe <strong class="text-blue-600">den Mann</strong>. - I see **the man**.)</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong>Articles:</strong>
+                                <ul class="list-disc pl-6 mt-2 space-y-1">
+                                    <li>Definite: *der* (masc.), *die* (fem.), *das* (neu.), *die* (plural)</li>
+                                    <li>Indefinite: *ein* (masc.), *eine* (fem.), *ein* (neu.)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Verb Conjugation (Present Tense):</strong> Regular verbs (lernen) and irregular verbs (sprechen).
+                                <ul class="list-disc pl-6 mt-2 space-y-1">
+                                    <li>Note: Pay special attention to *sein* (ich bin, du bist...) and *haben* (ich habe, du hast...).</li>
+                                </ul>
+                            </li>
+                            <li><strong>Modal Verbs:</strong> Basic use of *können* (can), *müssen* (must), *wollen* (want).</li>
+                            <li><strong>Separable Verbs:</strong> (e.g., *aufstehen* -> Ich <strong class="text-blue-600">stehe</strong> um 7 Uhr <strong class="text-blue-600">auf</strong>.)</li>
+                            <li>
+                                <strong>Sentence Structure:</strong>
+                                <ul class="list-disc pl-6 mt-2 space-y-1">
+                                    <li>Statements: Subject - Verb - Object.</li>
+                                    <li>W-Fragen: *Wer?* (Who?), *Was?* (What?), *Wo?* (Where?), *Wann?* (When?), *Warum?* (Why?), *Wie?* (How?)</li>
+                                    <li>Ja/Nein Fragen: Verb - Subject - Object.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Pronouns:</strong> Personal (ich, du...) and possessive (mein, dein...).</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- A1 Vocabulary -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-teal-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">A1 Vocabulary (Wortschatz)</h2>
+                        <ul class="list-disc list-outside pl-5 space-y-3 text-slate-600">
+                            <li><strong>Greetings & Introductions:</strong> *Hallo*, *Guten Tag*, *Auf Wiedersehen*, *Ich heiße...*, *Wie geht's?*</li>
+                            <li><strong>Numbers, Time & Dates:</strong> Counting, telling time, days, months.</li>
+                            <li><strong>Family & People:</strong> *die Mutter*, *der Vater*, *die Schwester*, *der Bruder*.</li>
+                            <li><strong>Food & Drink:</strong> *Brot*, *Wasser*, *Kaffee*, *Apfel*, *Käse*, *Wurst*.</li>
+                            <li><strong>Hobbies & Daily Routine:</strong> *lesen*, *schlafen*, *essen*, *arbeiten*, *kochen*.</li>
+                            <li><strong>Places:</strong> *das Haus*, *die Wohnung*, *die Stadt*, *die Schule*.</li>
+                            <li><strong>In the City:</strong> *die Bank*, *die Post*, *der Supermarkt*, *das Restaurant*.</li>
+                            <li><strong>Basic Clothing:</strong> *die Hose*, *die Jacke*, *die Schuhe*, *das Hemd*.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- A1 Sample Questions -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-yellow-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">A1 Sample Questions</h2>
+                        <div class="space-y-4">
+                            <!-- Question 1 -->
+                            <div>
+                                <p class="font-medium text-slate-700">1. Ergänzen Sie (Complete): "Wie ________ du?"</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) heiße</p>
+                                    <p>(B) heißt</p>
+                                    <p>(C) heißen</p>
+                                    <p>(D) heißt du</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (B)</strong> The verb *heißen* is conjugated for *du* as *heißt*.</p>
+                            </div>
+                            <!-- Question 2 -->
+                            <div>
+                                <p class="font-medium text-slate-700">2. Welches Wort passt? (Which word fits?): "Ich trinke gern ________."</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) Buch</p>
+                                    <p>(B) Kaffee</p>
+                                    <p>(C) Stuhl</p>
+                                    <p>(D) Mann</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (B)</strong> *Trinken* means "to drink". *Kaffee* (coffee) is the only drink.</p>
+                            </div>
+                            <!-- Question 3 -->
+                            <div>
+                                <p class="font-medium text-slate-700">3. Ergänzen Sie den Artikel (Complete the article): "Ich sehe ________ Hund." (Hund is masculine)</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) der</p>
+                                    <p>(B) die</p>
+                                    <p>(C) den</p>
+                                    <p>(D) dem</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (C)</strong> The verb *sehen* (to see) takes the Accusative case. Masculine *der* becomes *den*.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- A2 Content -->
+            <div id="guide-a2" class="guide-content hidden space-y-6">
+                <!-- A2 Grammar -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-blue-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">A2 Grammar (Grammatik)</h2>
+                        <ul class="list-disc list-outside pl-5 space-y-3 text-slate-600">
+                            <li>
+                                <strong>Case System:</strong>
+                                <ul class="list-disc pl-6 mt-2 space-y-1">
+                                    <li><strong>Dative:</strong> The indirect object. (e.g., Ich gebe <strong class="text-blue-600">dem Mann</strong> das Buch.)</li>
+                                    <li><strong>Dative Prepositions:</strong> *aus*, *bei*, *mit*, *nach*, *seit*, *von*, *zu*.</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong>Past Tenses:</strong>
+                                <ul class="list-disc pl-6 mt-2 space-y-1">
+                                    <li><strong>Perfect Tense (Perfekt):</strong> *haben* or *sein* + Past Participle. (e.g., Ich <strong class="text-blue-600">habe gelernt</strong>. Ich <strong class="text-blue-600">bin gegangen</strong>.)</li>
+                                    <li>Note: Use *sein* for motion (*gehen, fahren, fliegen*) and state change (*bleiben, werden, sein*). Use *haben* for most others.</li>
+                                    <li><strong>Simple Past (Präteritum):</strong> Used for *sein* (war), *haben* (hatte), and modal verbs.</li>
+                                </ul>
+                            </li>
+                            <li><strong>Reflexive Verbs:</strong> (e.g., Ich wasche <strong class="text-blue-600">mich</strong>. - I wash myself.)</li>
+                            <li><strong>Adjectives:</strong> Comparative (*schneller*) and Superlative (*am schnellsten*).
+                                <ul class="list-disc pl-6 mt-2 space-y-1">
+                                    <li>Basic adjective endings in Nominative & Accusative (e.g., *ein gut**er** Mann*, *eine gut**e** Frau*, *ein gut**es** Kind*).</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong>Subordinate Clauses:</strong> Verb moves to the end.
+                                <ul class="list-disc pl-6 mt-2 space-y-1">
+                                    <li>*weil* (because): Ich lerne, <strong class="text-blue-600">weil</strong> ich es <strong class="text-blue-600">will</strong>.</li>
+                                    <li>*dass* (that): Ich weiß, <strong class="text-blue-600">dass</strong> du müde <strong class="text-blue-600">bist</strong>.</li>
+                                    <li>*wenn* (if, when): <strong class="text-blue-600">Wenn</strong> das Wetter gut <strong class="text-blue-600">ist</strong>, ...</li>
+                                </ul>
+                            </li>
+                            <li>
+                                <strong>Two-Way Prepositions:</strong> Accusative (motion) or Dative (location).
+                                <ul class="list-disc pl-6 mt-2 space-y-1">
+                                    <li>*Ich gehe <strong class="text-blue-600">in die</strong> Stadt.* (Accusative)</li>
+                                    <li>*Ich bin <strong class="text-blue-600">in der</strong> Stadt.* (Dative)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- A2 Vocabulary -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-teal-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">A2 Vocabulary (Wortschatz)</h2>
+                        <ul class="list-disc list-outside pl-5 space-y-3 text-slate-600">
+                            <li><strong>Travel & Transport:</strong> *der Zug*, *der Bahnhof*, *das Flugzeug*, *das Hotel*.</li>
+                            <li><strong>Work & Professions:</strong> *der Arzt*, *die Lehrerin*, *das Büro*, *der Beruf*.</li>
+                            <li><strong>Health & Body:</strong> *der Körper*, *krank*, *der Kopf*, *der Arm*, *der Arzt*, *das Krankenhaus*, *Schmerzen* (pain).</li>
+                            <li><strong>Clothing & Shopping:</strong> *die Hose*, *das Hemd*, *kaufen*, *der Supermarkt*, *bezahlen* (to pay).</li>
+                            <li><strong>Weather:</strong> *die Sonne*, *es regnet*, *kalt*, *warm*, *die Wolke* (cloud).</li>
+                            <li><strong>Feelings & Opinions:</strong> *glücklich*, *traurig*, *Ich denke, dass...*</li>
+                            <li><strong>Media:</strong> *das Buch* (book), *der Film* (movie), *die Musik* (music), *das Handy* (cellphone).</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- A2 Sample Questions -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-yellow-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">A2 Sample Questions</h2>
+                        <div class="space-y-4">
+                            <!-- Question 1 -->
+                            <div>
+                                <p class="font-medium text-slate-700">1. Ergänzen Sie (Complete): "Er hilft ________ Frau." (Frau is feminine)</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) die</p>
+                                    <p>(B) der</p>
+                                    <p>(C) den</p>
+                                    <p>(D) das</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (B)</strong> The verb *helfen* (to help) always takes the Dative case. Feminine *die* becomes *der*.</p>
+                            </div>
+                            <!-- Question 2 -->
+                            <div>
+                                <p class="font-medium text-slate-700">2. Welches Wort passt? (Which word fits?): "Ich lerne Deutsch, ________ ich in Berlin leben möchte."</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) und (and)</p>
+                                    <p>(B) oder (or)</p>
+                                    <p>(C) aber (but)</p>
+                                    <p>(D) weil (because)</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (D)</strong> *Weil* (because) introduces a reason and sends the verb *möchte* to the end.</p>
+                            </div>
+                            <!-- Question 3 -->
+                            <div>
+                                <p class="font-medium text-slate-700">3. Wählen Sie die Perfekt-Form (Choose the Perfect Tense form): "Gestern ________ wir ins Kino ________."</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) haben ... gegangen</p>
+                                    <p>(B) sind ... gegangen</p>
+                                    <p>(C) haben ... gegeht</p>
+                                    <p>(D) sind ... gegeht</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (B)</strong> *Gehen* (to go) is a verb of motion, so it uses *sein* (not *haben*) in the Perfekt tense. The past participle is *gegangen*.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B1 Content -->
+            <div id="guide-b1" class="guide-content hidden space-y-6">
+                <!-- B1 Grammar -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-blue-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">B1 Grammar (Grammatik)</h2>
+                        <ul class="list-disc list-outside pl-5 space-y-3 text-slate-600">
+                            <li><strong>Genitive Case:</strong> Showing possession (e.g., *Das Auto <strong class="text-blue-600">meines Vaters</strong>.* - My father's car).</li>
+                            <li><strong>Simple Past (Präteritum):</strong> Used for writing/narrating past events (e.g., *ich ging*, *er las*, *sie sahen*).</li>
+                            <li><strong>Konjunktiv II:</strong> Hypotheticals, wishes (e.g., *Ich <strong class="text-blue-600">hätte</strong> gern...*, *Ich <strong class="text-blue-600">würde</strong>...*).</li>
+                            <li><strong>Relative Clauses:</strong> More complex sentences (e.g., *Der Mann, <strong class="text-blue-600">den</strong> ich gesehen habe...*).</li>
+                            <li><strong>Passive Voice (Passiv):</strong> (e.g., *Das Auto <strong class="text-blue-600">wird</strong> repariert.* - The car is being repaired.)</li>
+                            <li><strong>New Conjunctions:</strong> *als* (when, for a single past event), *bevor* (before), *obwohl* (although), *trotzdem* (despite that).
+                                <ul class="list-disc pl-6 mt-2 space-y-1">
+                                    <li>Note: *als* (one-time past event) vs. *wenn* (repeated past event or conditional 'if').</li>
+                                </ul>
+                            </li>
+                            <li><strong>Adjective Declension:</strong> Adding correct endings in all four cases (Nominative, Accusative, Dative, Genitive).</li>
+                            <li><strong>N-Deklination:</strong> "Weak" masculine nouns that add '-(e)n' in all cases except Nominative (e.g., *der Junge* -> *Ich sehe **den Jungen**.*).</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- B1 Vocabulary -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-teal-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">B1 Vocabulary (Wortschatz)</h2>
+                        <ul class="list-disc list-outside pl-5 space-y-3 text-slate-600">
+                            <li><strong>Opinions & Feelings:</strong> Expressing agreement/disagreement, hopes, fears. (*Ich bin der Meinung, dass...*, *Ich stimme dir zu.*).</li>
+                            <li><strong>Work & Education:</strong> *Bewerbung* (application), *Lebenslauf* (CV), *Vorstellungsgespräch* (interview), *Ausbildung* (apprenticeship/training).</li>
+                            <li><strong>Media & News:</strong> *die Nachrichten* (news), *die Zeitung* (newspaper), *die Umwelt* (environment), *der Klimawandel* (climate change).</li>
+                            <li><strong>Travel:</strong> Describing experiences, making complaints, planning trips.</li>
+                            <li><strong>Health:</strong> Describing symptoms, giving advice.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- B1 Sample Questions -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-yellow-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">B1 Sample Questions</h2>
+                        <div class="space-y-4">
+                            <!-- Q1 -->
+                            <div>
+                                <p class="font-medium text-slate-700">1. (Konjunktiv II) Wenn ich Zeit hätte, ________ ich dich besuchen.</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) habe</p>
+                                    <p>(B) wäre</p>
+                                    <p>(C) würde</p>
+                                    <p>(D) bin</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (C)</strong> *würde + infinitive* is the standard way to form Konjunktiv II (hypothetical).</p>
+                            </div>
+                            <!-- Q2 -->
+                            <div>
+                                <p class="font-medium text-slate-700">2. (Relative Clause) Das ist der Kollege, ________ ich geholfen habe.</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) der</p>
+                                    <p>(B) den</p>
+                                    <p>(C) dem</p>
+                                    <p>(D) des</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (C)</strong> *helfen* takes the Dative case, so the relative pronoun must be Dative masculine (*dem*).</p>
+                            </div>
+                            <!-- Q3 -->
+                            <div>
+                                <p class="font-medium text-slate-700">3. (Passive) Die E-Mails ________ jeden Morgen gelesen.</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) werden</p>
+                                    <p>(B) sind</p>
+                                    <p>(C) haben</p>
+                                    <p>(D) sein</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (A)</strong> Present tense passive is formed with *werden* + past participle.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B2 Content -->
+            <div id="guide-b2" class="guide-content hidden space-y-6">
+                <!-- B2 Grammar -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-blue-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">B2 Grammar (Grammatik)</h2>
+                        <ul class="list-disc list-outside pl-5 space-y-3 text-slate-600">
+                            <li><strong>Konjunktiv I:</strong> Indirect speech (e.g., *Er sagte, er <strong class="text-blue-600">sei</strong> krank.* - He said he was sick. *Er sagte, er <strong class="text-blue-600">habe</strong> keine Zeit.*).</li>
+                            <li><strong>Nuanced Passive:</strong> Using passive with modal verbs, passive in past tenses.</li>
+                            <li><strong>Nominalisierung/Verbalisierung:</strong> Turning verbs into nouns and vice-versa (e.g., *Beim <strong class="text-blue-600">Lernen</strong>...* - While learning...).</li>
+                            <li><strong>Complex Conjunctions:</strong> *je...desto* (the...the), *entweder...oder* (either...or), *weder...noch* (neither...nor), *sowohl...als auch* (as well as).</li>
+                            <li><strong>Verbs with Prepositions:</strong> Fixed verb-preposition pairs (e.g., *denken **an***, *warten **auf***, *sprechen **über***).</li>
+                            <li><strong>Participle Clauses:</strong> Using participles as adjectives or to shorten clauses (e.g., *Das **zu lesende** Buch.* - The book that must be read.)</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- B2 Vocabulary -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-teal-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">B2 Vocabulary (Wortschatz)</h2>
+                        <ul class="list-disc list-outside pl-5 space-y-3 text-slate-600">
+                            <li><strong>Abstract Concepts:</strong> *die Gerechtigkeit* (justice), *die Verantwortung* (responsibility), *die Freiheit* (freedom), *die Bildung* (education).</li>
+                            <li><strong>Politics & Society:</strong> *die Regierung* (government), *die Gesellschaft* (society), *die Wirtschaft* (economy), *die Wahl* (election), *die Partei* (party).</li>
+                            <li><strong>Culture & Literature:</strong> Describing plots, characters, and cultural events.</li>
+                            <li><strong>Academic & Technical:</strong> Language for university or a specific profession.</li>
+                            <li><strong>Arguing & Debating:</strong> Formulating complex arguments, pros, and cons.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- B2 Sample Questions -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-yellow-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">B2 Sample Questions</h2>
+                        <div class="space-y-4">
+                            <!-- Q1 -->
+                            <div>
+                                <p class="font-medium text-slate-700">1. (Genitive) Das ist das Auto ________ (my boss, masc.).</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) mein Chef</p>
+                                    <p>(B) meines Chefs</p>
+                                    <p>(C) meinem Chef</p>
+                                    <p>(D) meinen Chef</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (B)</strong> The Genitive case is used for possession. Masculine nouns add *-s* or *-es*.</p>
+                            </div>
+                            <!-- Q2 -->
+                            <div>
+                                <p class="font-medium text-slate-700">2. (Conjunction) ________ er hart gearbeitet hat, hat er die Prüfung nicht bestanden.</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) Weil</p>
+                                    <p>(B) Als</p>
+                                    <p>(C) Obwohl</p>
+                                    <p>(D) Damit</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (C)</strong> *Obwohl* (although) introduces a contrast that is unexpected.</p>
+                            </div>
+                            <!-- Q3 -->
+                            <div>
+                                <p class="font-medium text-slate-700">3. (Verb + Preposition) Ich interessiere mich ________ Politik.</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) für</p>
+                                    <p>(B) an</p>
+                                    <p>(C) auf</p>
+                                    <p>(D) mit</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (A)</strong> The verb is *sich interessieren für* (to be interested in).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C1 Content -->
+            <div id="guide-c1" class="guide-content hidden space-y-6">
+                <!-- C1 Grammar -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-blue-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">C1 Grammar (Grammatik)</h2>
+                        <ul class="list-disc list-outside pl-5 space-y-3 text-slate-600">
+                            <li><strong>Passive Alternatives (Passiv-Ersatzformen):</strong> Using *sich lassen + Infinitiv*, *sein + zu + Infinitiv* (e.g., *Das Problem <strong class="text-blue-600">ist zu lösen</strong>* = Das Problem kann gelöst werden. *Das Problem <strong class="text-blue-600">lässt sich</strong> lösen.* = The problem can be solved.)</li>
+                            <li><strong>Konjunktiv I:</strong> Nuanced use in indirect speech, especially in formal/news contexts.</li>
+                            <li><strong>Partizipialattribute:</strong> Complex adjectival phrases (e.g., *die <strong class="text-blue-600">gestern gekommene</strong> Frau* - the woman who came yesterday).</li>
+                            <li><strong>Modalpartikeln:</strong> Subtle "flavoring" words like *doch*, *ja*, *halt*, *eigentlich* to convey tone.</li>
+                            <li><strong>Nomen-Verb-Verbindungen:</strong> Fixed verb-noun phrases (e.g., *eine Entscheidung <strong class="text-blue-600">treffen</strong>* = to make a decision; *Kritik <strong class="text-blue-600">üben</strong> an* = to criticize; *zur Verfügung <strong class="text-blue-600">stehen</strong>* = to be available).</li>
+                            <li><strong>Advanced Clauses:</strong> Complex conditional (*irreale Bedingungssätze* in the past), concessive, and consecutive clauses.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- C1 Vocabulary -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-teal-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">C1 Vocabulary (Wortschatz)</h2>
+                        <ul class="list-disc list-outside pl-5 space-y-3 text-slate-600">
+                            <li><strong>Idioms (Redewendungen):</strong> e.g., *Tomaten auf den Augen haben* (to be oblivious), *nur Bahnhof verstehen* (to understand nothing).</li>
+                            <li><strong>Academic Language (Wissenschaftssprache):</strong> Terms for research, analysis, and discussion (*die Hypothese*, *analysieren*, *die Schlussfolgerung*).</li>
+                            <li><strong>Formal Language (Amtsdeutsch):</strong> Official and bureaucratic language.</li>
+                            <li><strong>Nuance & Synonyme:</strong> Differentiating between similar words (e.g., *sagen*, *meinen*, *behaupten*, *andeuten*).</li>
+                            <li><strong>Social & Political Issues:</strong> In-depth vocabulary for discussing current events, environment, globalization.</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- C1 Sample Questions -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-yellow-500">
+                    <div class="p-6 sm:p-8">
+                        <h2 class="text-2xl font-bold text-slate-800 mb-4">C1 Sample Questions</h2>
+                        <div class="space-y-4">
+                            <!-- Q1 -->
+                            <div>
+                                <p class="font-medium text-slate-700">1. (Passive Alternative) "Das Fenster ist leicht zu öffnen." This means:</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) Das Fenster wurde geöffnet.</p>
+                                    <p>(B) Das Fenster muss geöffnet werden.</p>
+                                    <p>(C) Das Fenster kann leicht geöffnet werden.</p>
+                                    <p>(D) Das Fenster öffnet sich.</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (C)</strong> The construction *sein + zu + Infinitiv* expresses ability or necessity (a passive alternative). Here, *leicht* indicates ability (*kann*).</p>
+                            </div>
+                            <!-- Q2 -->
+                            <div>
+                                <p class="font-medium text-slate-700">2. (Konjunktiv I) Der Politiker sagte, er ________ von nichts gewusst.</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) hat</p>
+                                    <p>(B) hätte</p>
+                                    <p>(C) habe</p>
+                                    <p>(D) sein</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (C)</strong> *Konjunktiv I* is used for indirect speech. The K-I form of *er hat* is *er habe*.</p>
+                            </div>
+                            <!-- Q3 -->
+                            <div>
+                                <p class="font-medium text-slate-700">3. (Partizipialattribut) "Das ________ Buch" means "The book that is being read."</p>
+                                <div class="mt-2 space-y-1 pl-4">
+                                    <p>(A) gelesene</p>
+                                    <p>(B) lesende</p>
+                                    <p>(C) zu lesende</p>
+                                    <p>(D) gelesen habende</p>
+                                </div>
+                                <p class="mt-2 text-sm text-green-700 font-semibold bg-green-50 p-2 rounded-md"><strong>Lösung (Solution): (C)</strong> *zu lesende* is a gerundive construction (a Partizip I with *zu*) that implies passive necessity or possibility. *Das gelesene Buch* = the read book (past). *Das lesende Kind* = the reading child (active).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Common Phrases Section -->
+        <section id="phrases" class="hidden">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">Common Phrases</h1>
+            <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-blue-500">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">English</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">German</th>
+                                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pronunciation (Approx.)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Hello</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Hallo</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">HA-loh</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Goodbye</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Auf Wiedersehen</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">Owf VEE-der-zayn</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">How are you? (formal)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Wie geht es Ihnen?</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">Vee gayt es EE-nen?</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">How are you? (informal)</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Wie geht's?</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">Vee gayts?</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">My name is...</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Ich heiße...</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">Ish HIGH-suh...</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Yes / No</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Ja / Nein</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">Yah / Nine</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Thank you</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Danke</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">DANK-uh</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Please / You're welcome</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Bitte</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">BIT-tuh</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">I don't understand.</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Ich verstehe nicht.</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">Ish fer-SHTAY-uh nisht.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Where is the bathroom?</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Wo ist die Toilette?</td>
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 italic">Voh ist dee toy-LET-uh?</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="hidden">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">Language Level Quiz (A1-C1)</h1>
+            <div class="bg-white shadow-xl rounded-xl overflow-hidden max-w-2xl mx-auto border-t-4 border-blue-500">
+                <div id="quiz-container" class="p-6 sm:p-8">
+                    <div id="question-container">
+                        <p id="question-text" class="text-xl font-medium text-slate-800 mb-4"></p>
+                        <div id="options-container" class="space-y-3">
+                            <!-- Options will be dynamically inserted here -->
+                        </div>
+                    </div>
+                    <div id="result-container" class="hidden text-center">
+                        <p class="text-2xl font-bold text-slate-800 mb-4">Quiz Complete!</p>
+                        <p id="score-text" class_ ="text-lg text-slate-600 mb-6"></p>
+                        <button id="retry-button" class="bg-blue-600 text-white font-medium py-2 px-6 rounded-lg shadow-lg hover:bg-blue-700 transition-all transform hover:-translate-y-0.5">
+                            Try Again
+                        </button>
+                    </div>
+                </div>
+                <div id="quiz-footer" class="px-6 sm:px-8 py-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+                    <p id="feedback-text" class="text-sm font-medium h-5"></p>
+                    <button id="next-button" class="bg-blue-600 text-white font-medium py-2 px-5 rounded-lg shadow-md hover:bg-blue-700 disabled:bg-slate-300 disabled:shadow-none disabled:transform-none transition-all transform hover:-translate-y-0.5">
+                        Next
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sample Paper Section -->
+        <section id="paper" class="hidden">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">Sample Paper (A1/A2 Level)</h1>
+            <p class="text-lg text-slate-600 mb-6">
+                Test your skills with this mini sample paper. Read the text and answer the questions.
+            </p>
+
+            <!-- Section 1: Lesen -->
+            <div class="bg-white shadow-xl rounded-xl overflow-hidden mb-6 border-t-4 border-blue-500">
+                <div class="p-6 sm:p-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4">Teil 1: Lesen (Reading)</h2>
+                    <p class="font-medium text-slate-700 mb-2">Lesen Sie die E-Mail und die Aufgaben. Richtig oder falsch?</p>
+                    
+                    <!-- Reading Text -->
+                    <div class="bg-slate-100 p-4 rounded-lg border border-slate-200 mb-6">
+                        <p class="font-medium">Von: Anna (anna@mail.de)</p>
+                        <p class="font-medium mb-2">An: Maria (maria@mail.de)</p>
+                        <p class="font-bold mb-2">Betreff: Mein Wochenende</p>
+                        <p class="text-slate-700">
+                            Liebe Maria, <br><br>
+                            wie geht es dir? Mein Wochenende war super! Am Samstag habe ich meine Tante in Potsdam besucht. Ich bin mit dem Zug gefahren. Wir haben einen Spaziergang im Park gemacht und Kuchen gegessen. Das Wetter war sehr schön. <br><br>
+                            Am Sonntag habe ich Deutsch gelernt. Ich muss für einen Test lernen. Am Abend habe ich einen Film gesehen. Er war ein bisschen langweilig. <br><br>
+                            Was hast du am Wochenende gemacht? <br><br>
+                            Viele Grüße, <br>
+                            Anna
+                        </p>
+                    </div>
+
+                    <!-- Reading Questions -->
+                    <div class="space-y-4">
+                        <p class="font-medium">1. Anna ist mit dem Auto nach Potsdam gefahren.</p>
+                        <p class="pl-4 text-sm">(A) Richtig (True) / (B) Falsch (False)</p>
+                        
+                        <p class="font-medium">2. Das Wetter am Samstag war schlecht.</p>
+                        <p class="pl-4 text-sm">(A) Richtig (True) / (B) Falsch (False)</p>
+
+                        <p class="font-medium">3. Anna hat am Sonntag einen interessanten Film gesehen.</p>
+                        <p class="pl-4 text-sm">(A) Richtig (True) / (B) Falsch (False)</p>
+                    </div>
+
+                    <!-- Answers for Reading -->
+                    <div id="lesen-answers" class="hidden mt-6 pt-4 border-t border-slate-200 space-y-2">
+                        <h3 class="text-lg font-semibold text-slate-700 mb-2">Lösungen (Solutions)</h3>
+                        <p class="text-green-700 font-semibold bg-green-50 p-2 rounded-md">1. (B) Falsch. (Sie ist <strong class="text-green-800">mit dem Zug</strong> gefahren.)</p>
+                        <p class="text-green-700 font-semibold bg-green-50 p-2 rounded-md">2. (B) Falsch. (Das Wetter war <strong class="text-green-800">sehr schön</strong>.)</p>
+                        <p class="text-green-700 font-semibold bg-green-50 p-2 rounded-md">3. (B) Falsch. (Der Film war <strong class="text-green-800">ein bisschen langweilig</strong>.)</p>
+                    </div>
+                    
+                    <button onclick="this.textContent = document.getElementById('lesen-answers').classList.toggle('hidden') ? 'Show Answers' : 'Hide Answers'" class="mt-6 bg-blue-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors shadow-md">
+                        Show Answers
+                    </button>
+                </div>
+            </div>
+
+            <!-- Section 2: Grammar & Vocab -->
+            <div class="bg-white shadow-xl rounded-xl overflow-hidden border-t-4 border-teal-500">
+                <div class="p-6 sm:p-8">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-4">Teil 2: Grammatik & Wortschatz</h2>
+                    <p class="font-medium text-slate-700 mb-4">Ergänzen Sie die Lücken (Fill in the blanks).</p>
+
+                    <div class="space-y-4">
+                        <p class="font-medium">1. Ich fahre ______ (with) dem Bus zur Arbeit.</p>
+                        <p class="pl-4 text-sm">(A) mit / (B) von / (C) auf</p>
+
+                        <p class="font-medium">2. Er gibt ______ (the woman) ein Geschenk.</p>
+                        <p class="pl-4 text-sm">(A) die Frau / (B) der Frau / (C) den Frau</p>
+
+                        <p class="font-medium">3. Hast du meinen Schlüssel ______ (seen)?</p>
+                        <p class="pl-4 text-sm">(A) gesehen / (B) gesiehst / (C) geseht</p>
+                        
+                        <p class="font-medium">4. Ich kann heute nicht kommen, ______ (because) ich krank bin.</p>
+                        <p class="pl-4 text-sm">(A) aber / (B) und / (C) weil</p>
+                    </div>
+
+                    <!-- Answers for Grammar -->
+                    <div id="grammatik-answers" class="hidden mt-6 pt-4 border-t border-slate-200 space-y-2">
+                        <h3 class="text-lg font-semibold text-slate-700 mb-2">Lösungen (Solutions)</h3>
+                        <p class="text-green-700 font-semibold bg-green-50 p-2 rounded-md">1. (A) mit (Dative preposition)</p>
+                        <p class="text-green-700 font-semibold bg-green-50 p-2 rounded-md">2. (B) der Frau (Dative case for indirect object)</p>
+                        <p class="text-green-700 font-semibold bg-green-50 p-2 rounded-md">3. (A) gesehen (Past participle of 'sehen')</p>
+                        <p class="text-green-700 font-semibold bg-green-50 p-2 rounded-md">4. (C) weil (Subordinating conjunction)</p>
+                    </div>
+                    
+                    <button onclick="this.textContent = document.getElementById('grammatik-answers').classList.toggle('hidden') ? 'Show Answers' : 'Hide Answers'" class="mt-6 bg-blue-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors shadow-md">
+                        Show Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resources" class="hidden">
+            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 mb-6">Helpful Resources</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Resource Card 1 -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden flex flex-col border-t-4 border-blue-500 transition-all transform hover:scale-[1.02]">
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-2">LEO Dictionary</h3>
+                        <p class="text-sm text-slate-600 mb-4">A comprehensive German-English dictionary with forums, a vocabulary trainer, and grammar guides.</p>
+                    </div>
+                    <div class="p-6 bg-slate-50 border-t border-slate-200">
+                        <a href="https://dict.leo.org/" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-blue-600 hover:text-blue-700">Visit LEO →</a>
+                    </div>
+                </div>
+                <!-- Resource Card 2 -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden flex flex-col border-t-4 border-green-500 transition-all transform hover:scale-[1.02]">
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-2">Deutsche Welle (DW)</h3>
+                        <p class="text-sm text-slate-600 mb-4">Germany's public international broadcaster. Offers free, structured German courses, and news in slow-spoken German.</p>
+                    </div>
+                    <div class="p-6 bg-slate-50 border-t border-slate-200">
+                        <a href="https://www.dw.com/en/learn-german/s-2469" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-green-600 hover:text-green-700">Visit DW →</a>
+                    </div>
+                </div>
+                <!-- Resource Card 3 -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden flex flex-col border-t-4 border-orange-500 transition-all transform hover:scale-[1.02]">
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-2">r/German Wiki</h3>
+                        <p class="text-sm text-slate-600 mb-4">The Reddit community for German learners. Their "Wiki" page is a massive, curated list of resources for every level.</p>
+                    </div>
+                    <div class="p-6 bg-slate-50 border-t border-slate-200">
+                        <a href="https://www.reddit.com/r/German/wiki/index/" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-orange-600 hover:text-orange-700">Visit Wiki →</a>
+                    </div>
+                </div>
+                <!-- Resource Card 4 -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden flex flex-col border-t-4 border-blue-500 transition-all transform hover:scale-[1.02]">
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-2">Goethe-Institut</h3>
+                        <p class="text-sm text-slate-600 mb-4">The official cultural institute of Germany. They set the standards for A1-C2 exams and offer practice materials.</p>
+                    </div>
+                    <div classs="p-6 bg-slate-50 border-t border-slate-200">
+                        <a href="https://www.goethe.de/en/spr/ueb.html" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-blue-600 hover:text-blue-700 p-6 block">Visit Goethe-Institut →</a>
+                    </div>
+                </div>
+                <!-- Resource Card 5 -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden flex flex-col border-t-4 border-red-500 transition-all transform hover:scale-[1.02]">
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-2">Easy German</h3>
+                        <p class="text-sm text-slate-600 mb-4">A YouTube channel that interviews people on the streets in Germany. Great for listening practice with real-world German.</p>
+                    </div>
+                    <div class="p-6 bg-slate-50 border-t border-slate-200">
+                        <a href="https://www.youtube.com/c/EasyGerman" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-red-600 hover:text-red-700">Visit YouTube →</a>
+                    </div>
+                </div>
+                <!-- Resource Card 6 -->
+                <div class="bg-white shadow-xl rounded-xl overflow-hidden flex flex-col border-t-4 border-sky-500 transition-all transform hover:scale-[1.02]">
+                    <div class="p-6 flex-grow">
+                        <h3 class="text-lg font-semibold text-slate-800 mb-2">Anki</h3>
+                        <p class="text-sm text-slate-600 mb-4">A powerful, free flashcard app that uses spaced repetition. Essential for memorizing vocabulary long-term.</p>
+                    </div>
+                    <div classs="p-6 bg-slate-50 border-t border-slate-200">
+                        <a href="https://apps.ankiweb.net/" target="_blank" rel="noopener noreferrer" class="text-sm font-medium text-sky-600 hover:text-sky-700 p-6 block">Visit Anki →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white mt-12 border-t border-slate-200">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+            <p class="text-sm text-slate-500">
+                &copy; 2025 Das Deutsch-Portal. Viel Erfolg beim Lernen! (Good luck with your learning!)
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Mobile Menu Navigation ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-open');
+            const iconClose = document.getElementById('icon-close');
+
+            mobileMenuButton.addEventListener('click', () => {
+                const isExpanded = mobileMenuButton.getAttribute('aria-expanded') === 'true';
+                mobileMenuButton.setAttribute('aria-expanded', !isExpanded);
+                mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden');
+                iconClose.classList.toggle('hidden');
+            });
+
+            // --- Main Page Navigation ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const mobileNavLinks = document.querySelectorAll('.nav-link-mobile');
+            const sections = document.querySelectorAll('main > section');
+
+            function setActiveLink(targetId) {
+                // Desktop links
+                navLinks.forEach(link => {
+                    if (link.dataset.target === targetId) {
+                        link.classList.add('active', 'text-blue-600');
+                        link.classList.remove('text-slate-500', 'hover:border-gray-300', 'hover:text-slate-700');
+                    } else {
+                        link.classList.remove('active', 'text-blue-600');
+                        link.classList.add('text-slate-500', 'hover:border-gray-300', 'hover:text-slate-700');
+                    }
+                });
+                
+                // Mobile links
+                mobileNavLinks.forEach(link => {
+                     if (link.dataset.target === targetId) {
+                        link.classList.add('border-blue-500', 'bg-blue-50', 'text-blue-700');
+                        link.classList.remove('border-transparent', 'text-gray-500', 'hover:bg-gray-50', 'hover:border-gray-300', 'hover:text-gray-700');
+                    } else {
+                        link.classList.remove('border-blue-500', 'bg-blue-50', 'text-blue-700');
+                        link.classList.add('border-transparent', 'text-gray-500', 'hover:bg-gray-50', 'hover:border-gray-300', 'hover:text-gray-700');
+                    }
+                });
+            }
+
+            function showSection(targetId) {
+                sections.forEach(section => {
+                    if (section.id === targetId.substring(1)) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                });
+                setActiveLink(targetId);
+                window.scrollTo(0, 0);
+            }
+
+            [...navLinks, ...mobileNavLinks].forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = e.currentTarget.dataset.target;
+                    showSection(targetId);
+                    
+                    // Close mobile menu on click
+                    if (mobileMenu.classList.contains('hidden') === false) {
+                        mobileMenuButton.click();
+                    }
+                });
+            });
+
+            // --- Guide Tabs ---
+            const guideTabs = document.querySelectorAll('.guide-tab');
+            const guideContents = document.querySelectorAll('.guide-content');
+            const tabColors = {
+                blue: ['text-blue-600', 'border-blue-600'],
+                green: ['text-green-600', 'border-green-600'],
+                amber: ['text-amber-600', 'border-amber-600'],
+                red: ['text-red-600', 'border-red-600'],
+                purple: ['text-purple-600', 'border-purple-600']
+            };
+            const inactiveClasses = ['text-gray-500', 'border-transparent'];
+
+            guideTabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    const clickedColor = e.currentTarget.dataset.color;
+
+                    // Deactivate all tabs
+                    guideTabs.forEach(t => {
+                        // Remove all possible active colors
+                        Object.values(tabColors).forEach(cls => t.classList.remove(...cls));
+                        // Add inactive classes
+                        t.classList.add(...inactiveClasses);
+                    });
+                    
+                    // Activate clicked tab
+                    e.currentTarget.classList.remove(...inactiveClasses);
+                    e.currentTarget.classList.add(...tabColors[clickedColor]);
+
+                    // Hide all content
+                    guideContents.forEach(c => c.classList.add('hidden'));
+                    // Show target content
+                    document.querySelector(e.currentTarget.dataset.target).classList.remove('hidden');
+                });
+            });
+
+            // --- Quiz Logic ---
+            const quizData = [
+                {
+                    q: 'Ich ________ aus Berlin.',
+                    options: ['komme', 'kommst', 'kommt', 'kommen'],
+                    answer: 0,
+                    level: 'A1'
+                },
+                {
+                    q: 'Was ist "der" Apfel?',
+                    options: ['The apple (masculine)', 'The apple (feminine)', 'The apple (neuter)', 'The apples (plural)'],
+                    answer: 0,
+                    level: 'A1'
+                },
+                {
+                    q: 'Er kauft ________ (the) Hund.',
+                    options: ['der', 'die', 'das', 'den'],
+                    answer: 3,
+                    level: 'A1'
+                },
+                {
+                    q: 'Ich gebe ________ (the) Frau ein Buch.',
+                    options: ['die', 'der', 'den', 'dem'],
+                    answer: 1,
+                    level: 'A2'
+                },
+                {
+                    q: '________ (because) ich müde bin, schlafe ich.',
+                    options: ['Und', 'Aber', 'Weil', 'Oder'],
+                    answer: 2,
+                    level: 'A2'
+                },
+                {
+                    q: 'Gestern ________ ich ins Kino ________.',
+                    options: ['habe... gegangen', 'bin... gegangen', 'habe... gegeht', 'bin... gegeht'],
+                    answer: 1,
+                    level: 'A2'
+                },
+                {
+                    q: 'Berlin ist ________ (big) als Hamburg.',
+                    options: ['groß', 'größer', 'am größten', 'grosser'],
+                    answer: 1,
+                    level: 'A2'
+                },
+                {
+                    q: 'Wo ist die Toilette? (What does this mean?)',
+                    options: ['What is your name?', 'Where is the bathroom?', 'How are you?', 'I don\'t understand.'],
+                    answer: 1,
+                    level: 'A1'
+                },
+                {
+                    q: 'Wenn ich Zeit hätte, ________ ich dich besuchen.',
+                    options: ['habe', 'wäre', 'würde', 'bin'],
+                    answer: 2,
+                    level: 'B1'
+                },
+                {
+                    q: 'Das ist der Kollege, ________ ich geholfen habe.',
+                    options: ['der', 'den', 'dem', 'des'],
+                    answer: 2,
+                    level: 'B1'
+                },
+                {
+                    q: 'Die E-Mails ________ jeden Morgen gelesen.',
+                    options: ['werden', 'sind', 'haben', 'sein'],
+                    answer: 0,
+                    level: 'B1'
+                },
+                {
+                    q: 'Das ist das Auto ________ (my boss, masc.).',
+                    options: ['mein Chef', 'meines Chefs', 'meinem Chef', 'meinen Chef'],
+                    answer: 1,
+                    level: 'B2'
+                },
+                {
+                    q: '________ er hart gearbeitet hat, hat er die Prüfung nicht bestanden.',
+                    options: ['Weil', 'Als', 'Obwohl', 'Damit'],
+                    answer: 2,
+                    level: 'B2'
+                },
+                {
+                    q: 'Ich interessiere mich ________ Politik.',
+                    options: ['für', 'an', 'auf', 'mit'],
+                    answer: 0,
+                    level: 'B2'
+                },
+                {
+                    q: 'Der Politiker sagte, er ________ von nichts gewusst.',
+                    options: ['hat', 'hätte', 'habe', 'sein'],
+                    answer: 2,
+                    level: 'C1'
+                },
+                {
+                    q: '"Das Problem ist zu lösen" means:',
+                    options: ['The problem is solved', 'The problem can be solved', 'The problem was solved', 'The problem will be solved'],
+                    answer: 1,
+                    level: 'C1'
+                },
+                {
+                    q: 'Er innerte sich ________ seine Kindheit.',
+                    options: ['für', 'auf', 'an', 'mit'],
+                    answer: 2,
+                    level: 'C1'
+                },
+                {
+                    q: 'Er ______ jeden Tag um 7 Uhr ______.',
+                    options: ['steht... auf', 'auf... steht', 'steht... an', 'an... steht'],
+                    answer: 0,
+                    level: 'A1'
+                },
+                {
+                    q: 'Ich fahre ______ dem Bus.',
+                    options: ['an', 'auf', 'mit', 'in'],
+                    answer: 2,
+                    level: 'A2'
+                },
+                {
+                    q: 'Als ich ein Kind war, ______ ich oft im Park.',
+                    options: ['habe gespielt', 'spiele', 'spielte', 'gespielt habe'],
+                    answer: 2,
+                    level: 'B1'
+                },
+                {
+                    q: '________ mehr man lernt, ________ besser versteht man.',
+                    options: ['Je... desto', 'Weil... dann', 'Obwohl... so', 'Entweder... oder'],
+                    answer: 0,
+                    level: 'B2'
+                },
+                {
+                    q: 'Wir müssen eine Entscheidung ______.',
+                    options: ['machen', 'treffen', 'geben', 'haben'],
+                    answer: 1,
+                    level: 'C1'
+                }
+            ];
+
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let answerChecked = false;
+
+            const questionText = document.getElementById('question-text');
+            const optionsContainer = document.getElementById('options-container');
+            const nextButton = document.getElementById('next-button');
+            const feedbackText = document.getElementById('feedback-text');
+            const resultContainer = document.getElementById('result-container');
+            const scoreText = document.getElementById('score-text');
+            const retryButton = document.getElementById('retry-button');
+            const quizContainer = document.getElementById('quiz-container');
+            const quizFooter = document.getElementById('quiz-footer');
+
+            function loadQuestion() {
+                answerChecked = false;
+                feedbackText.textContent = '';
+                feedbackText.classList.remove('text-green-600', 'text-red-600');
+                nextButton.disabled = true;
+                nextButton.textContent = 'Check Answer';
+                
+                const q = quizData[currentQuestionIndex];
+                questionText.textContent = `(${q.level}) ${q.q}`;
+                optionsContainer.innerHTML = '';
+
+                q.options.forEach((option, index) => {
+                    const label = document.createElement('label');
+                    label.className = "quiz-option block w-full text-left px-4 py-3 border border-slate-300 rounded-lg hover:bg-slate-50 cursor-pointer has-[:checked]:bg-blue-100 has-[:checked]:border-blue-400 transition-all";
+                    label.innerHTML = `
+                        <input type="radio" name="quiz-option" value="${index}" class="mr-3 accent-blue-600">
+                        <span class="font-medium text-slate-700">${option}</span>
+                    `;
+                    optionsContainer.appendChild(label);
+                });
+
+                document.querySelectorAll('input[name="quiz-option"]').forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        if (!answerChecked) {
+                            nextButton.disabled = false;
+                        }
+                    });
+                });
+            }
+
+            function checkAnswer() {
+                answerChecked = true;
+                nextButton.disabled = false;
+                const selectedOption = document.querySelector('input[name="quiz-option"]:checked');
+                if (!selectedOption) return; // Should be disabled, but as a safeguard
+
+                const selectedValue = parseInt(selectedOption.value);
+                const q = quizData[currentQuestionIndex];
+                
+                const labels = document.querySelectorAll('.quiz-option');
+
+                if (selectedValue === q.answer) {
+                    score++;
+                    feedbackText.textContent = 'Richtig! (Correct!)';
+                    feedbackText.classList.add('text-green-600');
+                    selectedOption.parentElement.classList.add('correct');
+                } else {
+                    feedbackText.textContent = `Falsch. (Wrong.) Correct was: "${q.options[q.answer]}"`;
+                    feedbackText.classList.add('text-red-600');
+                    selectedOption.parentElement.classList.add('wrong');
+                    labels[q.answer].classList.add('correct'); // Show the correct one
+                }
+
+                // Disable all options
+                document.querySelectorAll('input[name="quiz-option"]').forEach(radio => {
+                    radio.disabled = true;
+                });
+
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizData.length) {
+                    nextButton.textContent = 'Next Question';
+                } else {
+                    nextButton.textContent = 'Show Results';
+                }
+            }
+            
+            function showResults() {
+                quizContainer.classList.add('hidden');
+                quizFooter.classList.add('hidden');
+                resultContainer.classList.remove('hidden');
+                scoreText.textContent = `You scored ${score} out of ${quizData.length}!`;
+            }
+
+            function retryQuiz() {
+                currentQuestionIndex = 0;
+                score = 0;
+                answerChecked = false;
+                resultContainer.classList.add('hidden');
+                quizContainer.classList.remove('hidden');
+                quizFooter.classList.remove('hidden');
+                loadQuestion();
+            }
+
+            nextButton.addEventListener('click', () => {
+                if (nextButton.textContent === 'Show Results') {
+                    showResults();
+                } else if (answerChecked) {
+                    loadQuestion();
+                } else {
+                    checkAnswer();
+                }
+            });
+
+            retryButton.addEventListener('click', retryQuiz);
+
+            // Initial load
+            loadQuestion();
+        });
+    </script>
+</body>
+</html>
